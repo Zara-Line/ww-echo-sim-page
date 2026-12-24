@@ -1,0 +1,20 @@
+:80 {
+	root * ./dist
+
+	# 为 /v1/* 路径添加 CORS 头
+	handle /v1/* {
+		reverse_proxy localhost:8008
+	}
+	# 静态文件 + SPA fallback
+	handle {
+		file_server {
+			precompressed gzip
+		}
+		try_files {path} /index.html
+	}
+
+	log {
+		output stdout
+		level WARN
+	}
+}
